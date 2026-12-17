@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birthday wishes for Phupho</title>
+<meta name="claude:search" content="A mobile-first birthday greeting page for Rashida Khan, addressed as Phupho. It has a hanging banner, tappable balloons, a birthday cake whose candles can be blown out, swipeable wish cards, and a button that opens a random wish. Dark plum background with gold and rose accents, soft script and serif lettering, and a mix of Urdu and English text. Also known as an online birthday card or wishing website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: one narrow column, a night-sky party. A hanging banner and balloons open it,
+     then a cake to blow out, swipeable wishes, reasons, and a wish to open. Single dark world on purpose. */
+  :root {
+    --night: #24102b;
+    --night-deep: #190a1f;
+    --card: #351b3f;
+    --rose: #ee5c85;
+    --gold: #ffbf3c;
+    --jade: #3fcf9f;
+    --ink: #fff4e6;
+    --ink-soft: #d8c2d6;
+    --display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    --script: "Great Vibes", "Snell Roundhand", cursive;
+    --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--night);
+    background-image:
+      radial-gradient(60% 40% at 50% 0%, #4a2358 0%, transparent 70%),
+      radial-gradient(50% 30% at 100% 60%, #3b1c48 0%, transparent 70%);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  h1, h2, h3 { text-wrap: balance; font-weight: 400; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .page { max-width: 640px; margin: 0 auto; }
+  section { padding: 56px 16px 0; }
+  .section-title { font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1.1; color: var(--gold); }
+  .section-ur { display: block; direction: rtl; text-align: left; font-family: var(--urdu); font-style: normal; font-weight: 500; color: var(--rose); font-size: 1.15rem; line-height: 2.3; }
+  .section-lead { color: var(--ink-soft); margin-top: 8px; max-width: 36ch; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px;
+    background: var(--gold); color: #2b1233; font-weight: 700; font-size: 1.0625rem;
+    box-shadow: 0 6px 0 #b9831a, 0 14px 24px rgba(0,0,0,.35);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b9831a, 0 6px 12px rgba(0,0,0,.35); }
+  .btn.rose { background: var(--rose); color: #2b0a18; box-shadow: 0 6px 0 #a93057, 0 14px 24px rgba(0,0,0,.35); }
+  .btn.rose:active { box-shadow: 0 2px 0 #a93057, 0 6px 12px rgba(0,0,0,.35); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 0 16px 8px; text-align: center; overflow: hidden; }
+  .bunting { display: block; width: calc(100% + 32px); margin: 0 -16px; height: auto; }
+  .hero-body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 12px; }
+  .urdu { font-family: var(--urdu); font-size: 1.6rem; color: var(--rose); line-height: 2.2; }
+  .h1-small { display: block; font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.7rem; letter-spacing: .04em; color: var(--ink); }
+  .h1-big {
+    display: block; font-family: var(--script); font-size: clamp(4.4rem, 26vw, 9rem); line-height: 1.25; padding: 0 .12em;
+    background: linear-gradient(180deg, #ffe08a 0%, var(--gold) 55%, #f08a24 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 0 rgba(0,0,0,.25));
+  }
+  .portrait {
+    width: min(236px, 66vw); aspect-ratio: 3 / 4; margin: 16px 0 10px; padding: 5px;
+    border-radius: 999px 999px 26px 26px;
+    background: conic-gradient(from 200deg, var(--gold), var(--rose), var(--jade), var(--gold));
+    box-shadow: 0 0 0 9px rgba(255,191,60,.12), 0 22px 44px rgba(0,0,0,.45);
+    display: grid;
+  }
+  .portrait-inner {
+    width: 100%; height: 100%; border-radius: 999px 999px 21px 21px; background: var(--card); overflow: hidden;
+    display: grid; place-items: center; font-family: var(--script); font-size: 3.6rem; color: var(--gold);
+  }
+  .portrait-inner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+  .name { font-family: var(--script); font-size: 2.6rem; line-height: 1.3; color: var(--ink); }
+  .wishers { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 6px 0 24px; }
+  .wishers-label { font-weight: 700; font-size: .95rem; letter-spacing: .06em; color: var(--ink-soft); }
+  .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .chips li { font-family: var(--body); font-weight: 700; font-size: 1rem; line-height: 1; padding: 11px 13px; border-radius: 999px; background: var(--card); color: var(--ink); border: 1.5px solid rgba(255,191,60,.6); }
+
+  .balloon {
+    position: absolute; z-index: 2; width: 46px; height: 58px; border: 0; padding: 0; background: none;
+    animation: bob 5s ease-in-out infinite; touch-action: manipulation;
+  }
+  .balloon::before {
+    content: ""; position: absolute; inset: 0 0 8px 0; border-radius: 50% 50% 48% 48%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), transparent 28%), var(--c);
+    box-shadow: inset -6px -8px 12px rgba(0,0,0,.18);
+  }
+  .balloon::after {
+    content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 70px; margin-top: -8px;
+    background: rgba(255,244,230,.4); transform: translateX(-50%);
+  }
+  .balloon.pop { animation: none; transform: scale(0); opacity: 0; transition: transform .18s ease-in, opacity .18s ease-in; }
+  .b1 { --c: var(--rose); left: 2%; top: 270px; animation-delay: -1s; }
+  .b2 { --c: var(--jade); left: 4%; top: 450px; width: 38px; height: 48px; animation-delay: -3s; }
+  .b3 { --c: var(--gold); right: 3%; top: 290px; animation-delay: -2s; }
+  .b4 { --c: #8f7bff; right: 5%; top: 470px; width: 38px; height: 48px; animation-delay: -4s; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+
+  /* ---------- Cake ---------- */
+  .cake-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 24px; text-align: center; }
+  .cake { width: min(100%, 340px); height: auto; display: block; overflow: visible; }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .5s ease-in-out infinite alternate; transition: opacity .25s ease, transform .25s ease; }
+  .flame:nth-child(2n) { animation-duration: .38s; }
+  .flame:nth-child(3n) { animation-duration: .62s; }
+  @keyframes flicker { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.88, 1.1) rotate(3deg); } }
+  .cake.out .flame { opacity: 0; transform: scale(.2); animation: none; }
+  .smoke { opacity: 0; fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-linecap: round; }
+  .cake.out .smoke { animation: smoke 1.6s ease-out forwards; }
+  @keyframes smoke { 0% { opacity: .8; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-34px); } }
+  .cake-note { min-height: 4.4em; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.6rem; line-height: 1.3; color: var(--ink); max-width: 20ch; text-wrap: balance; }
+
+  /* ---------- Wishes carousel ---------- */
+  .wishes {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 22px -16px 0; padding: 4px 16px 18px; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch;
+  }
+  .wishes::-webkit-scrollbar { display: none; }
+  .wish {
+    flex: 0 0 min(84%, 340px); min-width: 0; scroll-snap-align: center; scroll-snap-stop: always;
+    background: var(--card); border-radius: 22px; padding: 26px 22px 22px; border-top: 6px solid var(--c, var(--rose));
+    display: flex; flex-direction: column; gap: 16px; box-shadow: 0 14px 30px rgba(0,0,0,.28);
+  }
+  .wish:nth-child(4n+1) { --c: var(--rose); }
+  .wish:nth-child(4n+2) { --c: var(--gold); }
+  .wish:nth-child(4n+3) { --c: var(--jade); }
+  .wish:nth-child(4n+4) { --c: #8f7bff; }
+  .wish-ur { font-family: var(--urdu); direction: rtl; text-align: right; font-size: 1.3rem; line-height: 2.3; color: var(--c); }
+  .wish-text { font-size: 1.08rem; }
+  .wish-from { margin-top: auto; font-weight: 700; font-size: 1rem; line-height: 1.4; color: var(--c); }
+  .carousel-ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,244,230,.28); position: relative; }
+  .dot::after { content: ""; position: absolute; inset: -17px -4px; }
+  .dot[aria-current="true"] { background: var(--gold); width: 26px; border-radius: 6px; }
+  .arrows { display: flex; gap: 10px; }
+  .arrow { width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,244,230,.3); background: transparent; font-size: 1.3rem; line-height: 1; }
+  .arrow:active { background: rgba(255,244,230,.12); }
+
+  /* ---------- Reasons ---------- */
+
+  /* ---------- Open a wish ---------- */
+  .jar {
+    margin-top: 22px; position: relative; overflow: hidden; text-align: center;
+    background: radial-gradient(120% 70% at 50% 0%, #5b2a69 0%, #3a1c47 55%, #2a1233 100%);
+    border: 1.5px solid rgba(255,191,60,.45); border-radius: 30px; padding: 26px 18px 28px;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .jar::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M23 33 C8 22 14 11 23 18 C32 11 38 22 23 33Z' fill='%23ffbf3c'/%3E%3C/svg%3E") 0 0 / 46px 46px;
+  }
+  .jar > * { position: relative; }
+  .gift { width: 160px; height: auto; display: block; overflow: visible; transform-origin: 50% 92%; animation: wiggle 3.6s ease-in-out infinite; cursor: pointer; }
+  @keyframes wiggle { 0%, 55%, 100% { rotate: 0deg; } 62% { rotate: -4deg; } 70% { rotate: 4deg; } 78% { rotate: -2deg; } 86% { rotate: 0deg; } }
+  .gift .lid { transform-box: fill-box; transform-origin: 15% 100%; transition: transform .55s cubic-bezier(.3,1.6,.5,1); }
+  .gift.open .lid { transform: translate(10px, -30px) rotate(16deg); }
+  .gift .happy { display: none; }
+  .gift.open .happy { display: inline; }
+  .gift.open .idle { display: none; }
+  .gift .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+  .gift .heart { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .gift.open .heart { animation: floatUp 2.6s ease-out infinite; }
+  .gift.open .hg2 .heart { animation-delay: .6s; }
+  .gift.open .hg3 .heart { animation-delay: 1.2s; }
+  .gift.open .hg4 .heart { animation-delay: 1.9s; }
+  @keyframes floatUp { 0% { opacity: 0; transform: translateY(12px) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-36px) scale(1.1); } }
+  .gift.bump { scale: 1; animation: bump .45s ease, wiggle 3.6s ease-in-out .45s infinite; }
+  @keyframes bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.1) rotate(-3deg); } }
+  .note {
+    position: relative; width: 100%; min-height: 9em; display: grid; place-items: center; padding: 30px 20px 24px;
+    background: var(--ink); color: #3a1a44; border-radius: 18px; transform: rotate(-1deg);
+    box-shadow: 0 12px 26px rgba(0,0,0,.4);
+    outline: 2px dashed rgba(238,92,133,.4); outline-offset: -9px;
+  }
+  .note::after {
+    content: ""; position: absolute; right: 16px; bottom: 14px; width: 18px; height: 16px; opacity: .85;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M9 15 C-4 6 2 -3 9 3 C16 -3 22 6 9 15Z' fill='%23ee5c85'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .note::before {
+    content: ""; position: absolute; top: -10px; left: 50%; width: 84px; height: 22px; transform: translateX(-50%) rotate(2deg);
+    background: rgba(255,191,60,.9); border-radius: 3px;
+  }
+  .jar-text { display: block; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.6rem; line-height: 1.3; max-width: 22ch; text-wrap: balance; }
+  .jar-text.is-ur { font-family: var(--urdu); font-style: normal; font-weight: 500; font-size: 1.35rem; line-height: 2.3; }
+  .jar-text.swap { animation: rise .45s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 64px; padding: 48px 16px calc(48px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(180deg, transparent, var(--night-deep) 40%); }
+  .foot-big { font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1.1; color: var(--ink); }
+  .foot-big .script { display: block; font-family: var(--script); font-style: normal; font-weight: 400; font-size: 1.5em; line-height: 1.3; color: var(--gold); }
+  .foot-urdu { font-family: var(--urdu); font-size: 1.5rem; color: var(--rose); line-height: 2.3; margin-top: 6px; }
+  .foot-from { margin-top: 18px; color: var(--ink-soft); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+  @media (min-width: 560px) {
+    .b1 { left: -2%; } .b3 { right: -2%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .wishes { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main class="page">
+
+  <header class="hero">
+    <svg class="bunting" id="bunting" viewBox="0 0 400 70" aria-hidden="true"></svg>
+
+    <button class="balloon b1" type="button" aria-label="Pop the rose balloon"></button>
+    <button class="balloon b2" type="button" aria-label="Pop the green balloon"></button>
+    <button class="balloon b3" type="button" aria-label="Pop the gold balloon"></button>
+    <button class="balloon b4" type="button" aria-label="Pop the purple balloon"></button>
+
+    <div class="hero-body">
+      <p class="urdu" lang="ur" dir="rtl">سالگرہ مبارک</p>
+      <h1>
+        <span class="h1-small">Happy Birthday</span>
+        <span class="h1-big">Phupho</span>
+      </h1>
+      <div class="portrait" aria-hidden="true"><div class="portrait-inner" id="portrait">RK</div></div>
+      <p class="name" id="her-name">Rashida Khan</p>
+      <div class="wishers"><p class="wishers-label">With love from</p><ul class="chips"></ul></div>
+      <button class="btn" id="celebrate" type="button">Tap to celebrate</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="cake-h">
+    <h2 class="section-title" id="cake-h">Make a wish<span class="section-ur" lang="ur" dir="rtl">دل سے ایک دعا مانگیں</span></h2>
+    <p class="section-lead">Aankhein band kijiye, dil mein ek pyari si dua maangiye, phir candles bujha dijiye.</p>
+    <div class="cake-wrap">
+      <svg class="cake" id="cake" viewBox="0 0 300 270" role="img" aria-label="A two-tier birthday cake with five lit candles">
+        <ellipse cx="150" cy="248" rx="140" ry="14" fill="#4a2a52"/>
+        <!-- bottom tier -->
+        <rect x="36" y="168" width="228" height="76" rx="14" fill="#ee5c85"/>
+        <rect x="36" y="168" width="228" height="16" rx="8" fill="#fff4e6"/>
+        <g fill="#fff4e6"><circle cx="60" cy="186" r="9"/><circle cx="98" cy="190" r="11"/><circle cx="138" cy="186" r="9"/><circle cx="176" cy="191" r="11"/><circle cx="214" cy="186" r="9"/><circle cx="244" cy="188" r="8"/></g>
+        <g><circle cx="64" cy="216" r="4" fill="#ffbf3c"/><circle cx="104" cy="226" r="4" fill="#3fcf9f"/><circle cx="148" cy="214" r="4" fill="#ffbf3c"/><circle cx="190" cy="228" r="4" fill="#3fcf9f"/><circle cx="232" cy="216" r="4" fill="#ffbf3c"/></g>
+        <!-- top tier -->
+        <rect x="70" y="112" width="160" height="62" rx="12" fill="#ffbf3c"/>
+        <rect x="70" y="112" width="160" height="14" rx="7" fill="#fff4e6"/>
+        <g fill="#fff4e6"><circle cx="92" cy="128" r="8"/><circle cx="126" cy="132" r="10"/><circle cx="164" cy="128" r="8"/><circle cx="200" cy="132" r="10"/></g>
+        <g><circle cx="98" cy="154" r="4" fill="#ee5c85"/><circle cx="140" cy="160" r="4" fill="#3fcf9f"/><circle cx="184" cy="152" r="4" fill="#ee5c85"/><circle cx="214" cy="162" r="4" fill="#3fcf9f"/></g>
+        <!-- candles -->
+        <g>
+          <rect x="94" y="78" width="9" height="36" rx="3" fill="#3fcf9f"/>
+          <rect x="122" y="74" width="9" height="40" rx="3" fill="#fff4e6"/>
+          <rect x="146" y="70" width="9" height="44" rx="3" fill="#ee5c85"/>
+          <rect x="170" y="74" width="9" height="40" rx="3" fill="#fff4e6"/>
+          <rect x="198" y="78" width="9" height="36" rx="3" fill="#3fcf9f"/>
+        </g>
+        <g id="smokes">
+          <path class="smoke" d="M98 70 q-5 -8 0 -16 t0 -14"/>
+          <path class="smoke" d="M126 66 q-5 -8 0 -16 t0 -14"/>
+          <path class="smoke" d="M150 62 q-5 -8 0 -16 t0 -14"/>
+          <path class="smoke" d="M174 66 q-5 -8 0 -16 t0 -14"/>
+          <path class="smoke" d="M202 70 q-5 -8 0 -16 t0 -14"/>
+        </g>
+        <g id="flames">
+          <g class="flame"><path d="M98.5 74 C92 66 96 58 98.5 52 C101 58 105 66 98.5 74Z" fill="#ffd25e"/><path d="M98.5 73 C95.5 68 97 64 98.5 61 C100 64 101.5 68 98.5 73Z" fill="#fff4e6"/></g>
+          <g class="flame"><path d="M126.5 70 C120 62 124 54 126.5 48 C129 54 133 62 126.5 70Z" fill="#ffd25e"/><path d="M126.5 69 C123.5 64 125 60 126.5 57 C128 60 129.5 64 126.5 69Z" fill="#fff4e6"/></g>
+          <g class="flame"><path d="M150.5 66 C144 58 148 50 150.5 44 C153 50 157 58 150.5 66Z" fill="#ffd25e"/><path d="M150.5 65 C147.5 60 149 56 150.5 53 C152 56 153.5 60 150.5 65Z" fill="#fff4e6"/></g>
+          <g class="flame"><path d="M174.5 70 C168 62 172 54 174.5 48 C177 54 181 62 174.5 70Z" fill="#ffd25e"/><path d="M174.5 69 C171.5 64 173 60 174.5 57 C176 60 177.5 64 174.5 69Z" fill="#fff4e6"/></g>
+          <g class="flame"><path d="M202.5 74 C196 66 200 58 202.5 52 C205 58 209 66 202.5 74Z" fill="#ffd25e"/><path d="M202.5 73 C199.5 68 201 64 202.5 61 C204 64 205.5 68 202.5 73Z" fill="#fff4e6"/></g>
+        </g>
+      </svg>
+      <p class="cake-note" id="cake-note" aria-live="polite">Candles roshan hain. Make a wish, Phupho!</p>
+      <button class="btn rose" id="blow" type="button">Blow out the candles</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="wishes-h">
+    <h2 class="section-title" id="wishes-h">Wishes for you<span class="section-ur" lang="ur" dir="rtl">آپ کے لیے دعائیں</span></h2>
+    <p class="section-lead">Kuch baatein jo hum aaj aap ko batana chahte hain. Swipe karke parhiye.</p>
+    <div class="wishes" id="wishes" tabindex="0" role="region" aria-label="Birthday wishes, swipe sideways"></div>
+    <div class="carousel-ctl">
+      <div class="dots" id="dots"></div>
+      <div class="arrows">
+        <button class="arrow" id="prev" type="button" aria-label="Previous wish">&#8592;</button>
+        <button class="arrow" id="next" type="button" aria-label="Next wish">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="jar-h">
+    <h2 class="section-title" id="jar-h">One more wish<span class="section-ur" lang="ur" dir="rtl">ایک اور دعا</span></h2>
+    <p class="section-lead">Gift kholiye, andar aap ke liye ek dua rakhi hai.</p>
+    <div class="jar">
+      <svg class="gift" id="gift" viewBox="0 0 160 150" aria-hidden="true">
+        <ellipse cx="80" cy="141" rx="46" ry="6" fill="rgba(0,0,0,.28)"/>
+        <g transform="translate(26 66)" class="hg1"><path class="heart" d="M0 8 C-14 -2 -8 -14 0 -7 C8 -14 14 -2 0 8Z" fill="#ee5c85"/></g>
+        <g transform="translate(136 58)" class="hg2"><path class="heart" d="M0 8 C-14 -2 -8 -14 0 -7 C8 -14 14 -2 0 8Z" fill="#ffbf3c"/></g>
+        <g transform="translate(120 30)" class="hg3"><path class="heart" d="M0 8 C-14 -2 -8 -14 0 -7 C8 -14 14 -2 0 8Z" fill="#fff4e6"/></g>
+        <g transform="translate(40 32)" class="hg4"><path class="heart" d="M0 8 C-14 -2 -8 -14 0 -7 C8 -14 14 -2 0 8Z" fill="#8f7bff"/></g>
+        <rect x="34" y="76" width="92" height="62" rx="14" fill="#f4789f"/>
+        <g fill="rgba(255,255,255,.35)"><circle cx="47" cy="92" r="4"/><circle cx="113" cy="90" r="4"/><circle cx="48" cy="126" r="4"/><circle cx="112" cy="127" r="4"/><circle cx="80" cy="130" r="3"/></g>
+        <ellipse cx="57" cy="111" rx="7" ry="4" fill="#ff4f82" opacity=".5"/>
+        <ellipse cx="103" cy="111" rx="7" ry="4" fill="#ff4f82" opacity=".5"/>
+        <g class="idle">
+          <ellipse class="eye" cx="67" cy="102" rx="4.2" ry="5.6" fill="#3a1a44"/><circle cx="68.4" cy="100" r="1.5" fill="#fff"/>
+          <ellipse class="eye" cx="93" cy="102" rx="4.2" ry="5.6" fill="#3a1a44"/><circle cx="94.4" cy="100" r="1.5" fill="#fff"/>
+          <path d="M73 110 Q80 117 87 110" fill="none" stroke="#3a1a44" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="happy">
+          <path d="M61 104 Q67 95 73 104" fill="none" stroke="#3a1a44" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M87 104 Q93 95 99 104" fill="none" stroke="#3a1a44" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M71 108 Q80 124 89 108 Z" fill="#3a1a44"/>
+          <ellipse cx="80" cy="116" rx="4.5" ry="3" fill="#ff7a9c"/>
+        </g>
+        <g class="lid">
+          <rect x="24" y="52" width="112" height="26" rx="9" fill="#ff93b4"/>
+          <rect x="72" y="52" width="16" height="26" fill="#ffbf3c"/>
+          <path d="M80 52 C58 20 32 34 58 52 Z" fill="#ffbf3c"/>
+          <path d="M80 52 C102 20 128 34 102 52 Z" fill="#ffbf3c"/>
+          <path d="M80 52 C66 34 52 40 64 52 Z" fill="#e5a520" opacity=".5"/>
+          <circle cx="80" cy="50" r="7" fill="#e5a520"/>
+        </g>
+      </svg>
+      <div class="note"><p class="jar-text" id="jar-text" aria-live="polite">Tap karein, aap ke liye ek dua hai.</p></div>
+      <button class="btn" id="open-wish" type="button">Open a wish</button>
+    </div>
+  </section>
+
+  <footer>
+    <p class="foot-big">Happy Birthday,<span class="script">Rashida Phupho!</span></p>
+    <p class="foot-urdu" lang="ur" dir="rtl">سالگرہ بہت بہت مبارک ہو</p>
+    <div class="foot-from"><p>Dher saara pyaar, with all our love</p><ul class="chips"></ul></div>
+  </footer>
+
+</main>
+
+<script>
+(() => {
+  // ---- Edit these three lines to personalise the page ----
+  const HER_NAME = "Rashida Khan";
+  const WISHERS = ["Ammar Khan", "Zaid Khan", "Hamna"];
+  const PHOTO = "phupho.jpg";         // her photo, saved next to this file with this name
+  // --------------------------------------------------------
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COLORS = ["#ee5c85", "#ffbf3c", "#3fcf9f", "#8f7bff", "#fff4e6"];
+
+  $("#her-name").textContent = HER_NAME;
+  document.querySelectorAll(".chips").forEach(ul => WISHERS.forEach(n => { const li = document.createElement("li"); li.textContent = n; ul.appendChild(li); }));
+  $("#portrait").textContent = HER_NAME.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  if (PHOTO) {
+    const img = new Image();
+    img.alt = HER_NAME;
+    img.onload = () => { const p = $("#portrait"); p.textContent = ""; p.appendChild(img); };
+    img.src = PHOTO;
+  }
+
+  /* ----- Bunting ----- */
+  (function bunting() {
+    const svg = $("#bunting"), ns = "http://www.w3.org/2000/svg", n = 10;
+    const line = document.createElementNS(ns, "path");
+    line.setAttribute("d", "M0 6 Q200 44 400 6");
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "#fff4e6"); line.setAttribute("stroke-opacity", ".6"); line.setAttribute("stroke-width", "2");
+    svg.appendChild(line);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, cx = 400 * t, cy = 6 + 76 * t * (1 - t);
+      const tri = document.createElementNS(ns, "path");
+      tri.setAttribute("d", `M${cx - 17} ${cy - 1} L${cx + 17} ${cy - 1} L${cx} ${cy + 34} Z`);
+      tri.setAttribute("fill", COLORS[i % 4]);
+      svg.appendChild(tri);
+    }
+  })();
+
+  /* ----- Confetti ----- */
+  const canvas = $("#confetti"), ctx = canvas.getContext("2d");
+  let W = 0, H = 0, dpr = 1, bits = [], running = false;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size(); addEventListener("resize", size);
+
+  function burst(x, y, count = 90, spread = 1) {
+    if (reduce) count = Math.min(count, 20);
+    for (let i = 0; i < count; i++) {
+      const a = (-Math.PI / 2) + (Math.random() - .5) * Math.PI * 1.5 * spread;
+      const s = 4 + Math.random() * 9;
+      bits.push({
+        x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, g: .22 + Math.random() * .12,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+        c: COLORS[(Math.random() * COLORS.length) | 0], life: 0, max: 110 + Math.random() * 60
+      });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    bits = bits.filter(b => b.life < b.max && b.y < H + 20);
+    for (const b of bits) {
+      b.life++; b.vx *= .985; b.vy += b.g; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+      ctx.globalAlpha = Math.min(1, (b.max - b.life) / 30);
+      ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+    }
+    if (bits.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+  function celebrate() {
+    burst(W * .2, H * .75, 80, .8); burst(W * .8, H * .75, 80, .8);
+    setTimeout(() => burst(W * .5, H * .6, 110, 1.2), 220);
+  }
+
+  $("#celebrate").addEventListener("click", celebrate);
+  setTimeout(celebrate, 500);
+
+  /* ----- Balloons ----- */
+  document.querySelectorAll(".balloon").forEach(b => {
+    b.addEventListener("click", () => {
+      const r = b.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 40, 2);
+      b.classList.add("pop");
+      setTimeout(() => b.classList.remove("pop"), 2200);
+    });
+  });
+
+  /* ----- Cake ----- */
+  const cake = $("#cake"), note = $("#cake-note"), blow = $("#blow");
+  let out = false;
+  function toggleCandles() {
+    out = !out;
+    cake.classList.toggle("out", out);
+    blow.textContent = out ? "Light them again" : "Blow out the candles";
+    note.textContent = out ? "Wish ho gayi! Allah qabool kare, ameen." : "Candles roshan hain. Make a wish, Phupho!";
+    if (out) { const r = cake.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 40, 120, 1.4); }
+  }
+  blow.addEventListener("click", toggleCandles);
+  cake.addEventListener("click", () => { if (!out) toggleCandles(); });
+
+  /* ----- Wishes carousel ----- */
+  const WISHES = [
+    { ur: "سالگرہ مبارک ہو پھوپھو جان!", en: "Happy Birthday, Phupho! Thank you for every dua and every time you made us feel like the most special people in the world." },
+    { ur: "اللہ آپ کو ہمیشہ خوش اور صحت و عافیت سے رکھے۔ آمین", en: "Dil se dua hai ke aap hamesha khush, seht o aafiyat se aur muskurati rahein. Our family is brighter because you are in it." },
+    { ur: "آپ ہمارے گھر کی رونق ہیں۔", en: "Today is all about you. May this year bring you sukoon, seht o aafiyat, and every little joy you have given away to others." },
+    { ur: "جیتی رہیں، ہمیشہ مسکراتی رہیں!", en: "Many, many happy returns of the day! You are our family's biggest blessing, and we love you more than words can say." }
+  ];
+  const track = $("#wishes"), dots = $("#dots");
+  WISHES.forEach((t, i) => {
+    const c = document.createElement("article");
+    c.className = "wish";
+    c.innerHTML = '<p class="wish-ur" lang="ur" dir="rtl"></p><p class="wish-text"></p><p class="wish-from"></p>';
+    c.children[0].textContent = t.ur;
+    c.children[1].textContent = t.en;
+    c.children[2].textContent = "— " + WISHERS.slice(0, -1).join(", ") + " and " + WISHERS[WISHERS.length - 1];
+    track.appendChild(c);
+    const d = document.createElement("button");
+    d.className = "dot"; d.type = "button"; d.setAttribute("aria-label", "Go to wish " + (i + 1));
+    d.addEventListener("click", () => go(i));
+    dots.appendChild(d);
+  });
+  const cards = [...track.children], dotEls = [...dots.children];
+  let cur = 0;
+  function mark(i) { cur = i; dotEls.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false")); }
+  function go(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    const c = cards[i];
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    mark(i);
+  }
+  let raf = 0;
+  track.addEventListener("scroll", () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      if (best !== cur) mark(best);
+    });
+  }, { passive: true });
+  $("#prev").addEventListener("click", () => go(cur - 1));
+  $("#next").addEventListener("click", () => go(cur + 1));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+  });
+  mark(0);
+
+  /* ----- Open a wish ----- */
+  const JAR = [
+    ["May your days be as sweet as the biryani you feed us.", 0],
+    ["اللہ آپ کی ہر دعا قبول کرے۔ آمین", 1],
+    ["Aap ki muskurahat hamesha salamat rahe.", 0],
+    ["آپ کا سایہ ہم پر ہمیشہ قائم رہے۔", 1],
+    ["May your heart stay light and your chai stay hot.", 0],
+    ["آپ کی زندگی خوشیوں سے بھری رہے۔", 1],
+    ["Jeeti rahein, khush rahein, aur humein yunhi pyaar deti rahein.", 0],
+    ["May all your duas for us be answered for you, twice over.", 0]
+  ];
+  const jar = $("#jar-text"); let last = -1;
+  const gift = $("#gift"), openBtn = $("#open-wish");
+  gift.parentElement.addEventListener("click", ev => { if (ev.target.closest("#gift")) openBtn.click(); });
+  openBtn.addEventListener("click", e => {
+    gift.classList.add("open"); gift.classList.remove("bump"); void gift.getBoundingClientRect(); gift.classList.add("bump");
+    openBtn.textContent = "Ek aur dua";
+    let i; do { i = (Math.random() * JAR.length) | 0; } while (i === last); last = i;
+    jar.textContent = JAR[i][0];
+    jar.classList.toggle("is-ur", !!JAR[i][1]); jar.lang = JAR[i][1] ? "ur" : "en"; jar.dir = JAR[i][1] ? "rtl" : "ltr";
+    jar.classList.remove("swap"); void jar.offsetWidth; jar.classList.add("swap");
+    const r = e.currentTarget.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top, 50, 1.2);
+  });
+})();
+</script>
+</body>
+</html>
